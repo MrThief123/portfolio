@@ -93,7 +93,7 @@ export const Starfield = () => {
     };
 
     window.addEventListener("resize", onResize);
-    window.addEventListener("mousemove", onMove);
+    window.addEventListener("mousemove", onMove, { passive: true });
 
     let t = 0;
 
@@ -105,9 +105,11 @@ export const Starfield = () => {
       stars.forEach((s) => {
         const layer = layers[s.l];
 
-        s.y += layer.speed;
+        if (!reduce) {
+          s.y += layer.speed;
 
-        if (s.y > h) s.y = 0;
+          if (s.y > h) s.y = 0;
+        }
 
         const ox = mouse.current.x * layer.depth;
         const oy = mouse.current.y * layer.depth;
@@ -136,10 +138,19 @@ export const Starfield = () => {
       raf = requestAnimationFrame(render);
     };
 
+    const onVisibility = () => {
+      cancelAnimationFrame(raf);
+
+      if (!document.hidden) raf = requestAnimationFrame(render);
+    };
+
+    document.addEventListener("visibilitychange", onVisibility);
+
     render();
 
     return () => {
       cancelAnimationFrame(raf);
+      document.removeEventListener("visibilitychange", onVisibility);
       window.removeEventListener("resize", onResize);
       window.removeEventListener("mousemove", onMove);
     };

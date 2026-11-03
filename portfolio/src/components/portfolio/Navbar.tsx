@@ -21,7 +21,7 @@ export const Navbar = ({ onNavigate }: NavbarProps) => {
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 40);
     onScroll();
-    window.addEventListener("scroll", onScroll);
+    window.addEventListener("scroll", onScroll, { passive: true });
     const tick = () =>
       setTime(
         new Date().toLocaleTimeString("en-US", {
@@ -31,7 +31,6 @@ export const Navbar = ({ onNavigate }: NavbarProps) => {
       );
     tick();
     const iv = setInterval(tick, 1000);
-    window.addEventListener("scroll", onScroll);
     return () => {
       window.removeEventListener("scroll", onScroll);
       clearInterval(iv);

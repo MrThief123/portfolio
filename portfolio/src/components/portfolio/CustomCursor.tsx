@@ -11,6 +11,10 @@ export const CustomCursor = () => {
 
     if (!dot || !ring) return;
 
+    // No custom cursor on touch-only devices.
+    if (!window.matchMedia("(hover: hover) and (pointer: fine)").matches)
+      return;
+
     let mx = window.innerWidth / 2;
     let my = window.innerHeight / 2;
     let rx = mx;
@@ -45,7 +49,7 @@ export const CustomCursor = () => {
 
     loop();
 
-    window.addEventListener("mousemove", onMove);
+    window.addEventListener("mousemove", onMove, { passive: true });
 
     return () => {
       cancelAnimationFrame(raf);
