@@ -1,6 +1,10 @@
-import pierePianoVideo from "../assets/Piere-piano.mp4";
-import palateDemoVideo from "../assets/palate-demo.mp4";
-import gameImage from "../assets/game_poster.png";
+import pierePianoGif from "../assets/piere-piano.gif";
+import palateDemoGif from "../assets/palate-demo.gif";
+import tetrisDemoGif from "../assets/tetris-demo.gif";
+import speakSavvyDemoGif from "../assets/speak-savvy-demo.gif";
+import donkeyKongDemoGif from "../assets/donkey-kong-demo.gif";
+import leosseyGameplayGif from "../assets/leossey-gameplay.gif";
+import careCompassDemoGif from "../assets/care-compass-demo.gif";
 
 export interface Profile {
   name: string;
@@ -74,54 +78,42 @@ export interface Project {
   description: string;
   tags: string[];
   image?: string;
+  imageFit?: "cover" | "contain";
   span: string;
   accent: string;
   link?: string;
-  video?: string;
-  videoFile?: string;
 }
 
 export const PROJECTS: Project[] = [
 {
-id: "tetris",
-index: "002",
-title: "TETRIS MADNESS",
-category: "Software Engineering · Game Development",
-year: "2026",
-status: "Completed",
-description:
-"An extensible Java implementation of Tetris redesigned using object-oriented design and GRASP principles. Extended with three new non-rotating pieces, configurable random spawning and falling speeds, and persistent round statistics while preserving the original gameplay.",
-tags: [
-"Java",
-"Object-Oriented Design",
-"GRASP",
-"JUnit Testing",
-],
-span: "md:col-span-4",
-accent: "#22d3ee",
-link: "https://github.com/MrThief123/Tetris",
-video: "ZX70EQtXg0c",
-},
-{
-  id: "piere-piano",
-  index: "004",
-  title: "Pi'erre the Pianist",
-  category: "Robotics",
+  id: "the-leossey",
+  index: "007",
+  title: "The Leossey",
+  category: "Game Development · Graphics",
   year: "2026",
   status: "Completed",
   description:
-    "A self-playing piano robot built from scratch in two weeks for HardWired 2026. Pi’erre parses MIDI files in Python, converts them into serial commands, and sends them to an Arduino Uno that controls relay modules and 12V push-down solenoids mounted above piano keys. The system currently operates across one octave, with a scalable architecture designed to eventually control an entire piano.",
-  tags: [
-    "Robotics",
-    "Arduino",
-    "Embedded Systems",
-    "Python",
-    "Circuit Design",
-  ],
+    "A 2.5D retelling of the Odyssey set in a surveillance city in 2177, where Leo is fired, hunted and fighting to get home. Built by a team of four in Unity and C# for WebGL, with four playable episodes (office, train, casino and house), handwritten Cg/HLSL shaders, a custom particle system and NavMesh-driven enemy drones.",
+  tags: ["Unity", "C#", "HLSL Shaders", "AI Navigation", "WebGL"],
   span: "md:col-span-6",
   accent: "#22d3ee",
-  link: "https://www.linkedin.com/posts/casseus-mainque-217ba62b9_hardwired2026-hackathon-embeddedsystems-ugcPost-7490024686320492544-6vbC/?utm_source=social_share_send&utm_medium=member_desktop_web&rcm=ACoAAEBCsW0BxRX3HwunCzpNrBdX2oOoQebqbZU",
-  videoFile: pierePianoVideo,
+  link: "https://github.com/MrThief123/The-Leossey",
+  image: leosseyGameplayGif,
+},
+{
+  id: "care-compass",
+  index: "006",
+  title: "Care Compass",
+  category: "Full Stack · Healthcare",
+  year: "2026",
+  status: "Completed",
+  description:
+    "A care scheduling platform that keeps a vulnerable person's care on track as staff, providers and family change. Built by a team of five for a real client, with family, carer and admin dashboards, recurring care schedules, budget tracking with email warnings and an audit log, secured with Postgres Row Level Security.",
+  tags: ["Next.js", "React", "TypeScript", "Supabase", "PostgreSQL"],
+  span: "md:col-span-6",
+  accent: "#22d3ee",
+  link: "https://github.com/MrThief123/care-compass",
+  image: careCompassDemoGif,
 },
 {
   id: "palate",
@@ -142,33 +134,50 @@ video: "ZX70EQtXg0c",
   span: "md:col-span-6",
   accent: "#22d3ee",
   link: "https://github.com/MrThief123/Palate",
-  videoFile: palateDemoVideo,
+  image: palateDemoGif,
 },
 {
-  id: "the-leossey",
-  index: "In Progress",
-  title: "The Leossey",
-  category: "Game Development",
+id: "tetris",
+index: "002",
+title: "TETRIS MADNESS",
+category: "Software Engineering · Game Development",
+year: "2026",
+status: "Completed",
+description:
+"An extensible Java implementation of Tetris redesigned using object-oriented design and GRASP principles. Extended with three new non-rotating pieces, configurable random spawning and falling speeds, and persistent round statistics while preserving the original gameplay.",
+tags: [
+"Java",
+"Object-Oriented Design",
+"GRASP",
+"JUnit Testing",
+],
+span: "md:col-span-4",
+accent: "#22d3ee",
+link: "https://github.com/MrThief123/Tetris",
+image: tetrisDemoGif,
+imageFit: "contain",
+},
+{
+  id: "piere-piano",
+  index: "004",
+  title: "Pi'erre the Pianist",
+  category: "Robotics",
   year: "2026",
-  status: "In Progress",
-
+  status: "Completed",
   description:
-    "A surreal, futuristic retelling of the Odyssey, following Leo as he navigates a strange future filled with danger, chaos, and unexpected encounters on his journey home. Built in Unity and C#, featuring four playable chapters, custom player movement, enemy AI, collision-based combat, level progression, UI, scene transitions, and a fixed third-person camera. Currently in development with a WebGL target.",
-
+    "A self-playing piano robot built from scratch in two weeks for HardWired 2026. Pi’erre parses MIDI files in Python, converts them into serial commands, and sends them to an Arduino Uno that controls relay modules and 12V push-down solenoids mounted above piano keys. The system currently operates across one octave, with a scalable architecture designed to eventually control an entire piano.",
   tags: [
-    "Unity",
-    "C#",
-    "Game Development",
-    "AI Navigation",
-    "WebGL",
+    "Robotics",
+    "Arduino",
+    "Embedded Systems",
+    "Python",
+    "Circuit Design",
   ],
-
   span: "md:col-span-6",
   accent: "#22d3ee",
-  image: gameImage,
+  link: "https://www.linkedin.com/posts/casseus-mainque-217ba62b9_hardwired2026-hackathon-embeddedsystems-ugcPost-7490024686320492544-6vbC/?utm_source=social_share_send&utm_medium=member_desktop_web&rcm=ACoAAEBCsW0BxRX3HwunCzpNrBdX2oOoQebqbZU",
+  image: pierePianoGif,
 },
-
-
 {
   id: "speak-savvy",
   index: "003",
@@ -187,7 +196,7 @@ video: "ZX70EQtXg0c",
   span: "md:col-span-6",
   accent: "#22d3ee",
   link: "https://devpost.com/software/speak-savvy",
-  video: "COjEP-KQeGk",
+  image: speakSavvyDemoGif,
 },
 {
 id: "shadow-donkey-kong",
@@ -202,8 +211,7 @@ tags: ["JavaScript", "Java", "JTest"],
 span: "md:col-span-8",
 accent: "#ef4444",
 link: "https://github.com/MrThief123/Donkey-Kong",
-video: "fdZ2quNEL5g",
-
+image: donkeyKongDemoGif,
 },
 
 ];

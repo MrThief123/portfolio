@@ -30,31 +30,12 @@ const ProjectCard = ({ p, i }: ProjectCardProps) => {
       >
         {/* Media */}
         <div className="relative overflow-hidden aspect-[16/10] md:aspect-auto md:h-[46vh] bg-[#050508]">
-          {p.videoFile ? (
-            <video
-              src={p.videoFile}
-              autoPlay
-              muted
-              loop
-              playsInline
-              preload="metadata"
-              className="absolute inset-0 w-full h-full object-cover scale-[1.02] grayscale contrast-125 opacity-80 group-hover:opacity-90 group-hover:grayscale-0 group-hover:scale-105 transition-all duration-[900ms] ease-out"
-            />
-          ) : p.video ? (
-            <iframe
-              src={`https://www.youtube.com/embed/${p.video}?autoplay=1&mute=1&loop=1&playlist=${p.video}&controls=0&rel=0&playsinline=1&modestbranding=1`}
-              title={p.title}
-              loading="lazy"
-              className="absolute inset-0 w-full h-full pointer-events-none scale-[1.02]"
-              allow="autoplay; encrypted-media; picture-in-picture"
-              allowFullScreen
-            />
-          ) : p.image ? (
+          {p.image ? (
             <img
               src={p.image}
               alt={p.title}
               loading="lazy"
-              className="w-full h-full object-cover grayscale contrast-125 opacity-60 group-hover:opacity-90 group-hover:grayscale-0 group-hover:scale-105 transition-all duration-[900ms] ease-out"
+              className={`absolute inset-0 w-full h-full ${p.imageFit === "contain" ? "object-contain" : "object-cover"} scale-[1.02] grayscale contrast-125 opacity-80 group-hover:opacity-90 group-hover:grayscale-0 group-hover:scale-105 transition-all duration-[900ms] ease-out`}
             />
           ) : (
             <div className="w-full h-full flex items-center justify-center bg-[#08080c]">
@@ -84,13 +65,6 @@ const ProjectCard = ({ p, i }: ProjectCardProps) => {
           <span className="absolute top-5 right-5 z-10 text-[10px] tracking-[0.2em] font-bold text-slate-300 border border-white/20 px-2.5 py-1 backdrop-blur-sm">
             {p.year}
           </span>
-
-          {/* Video label */}
-          {p.video && (
-            <span className="absolute bottom-5 left-5 z-10 text-[10px] tracking-[0.2em] font-bold text-cyan-300 border border-cyan-400/30 bg-black/40 px-2.5 py-1 backdrop-blur-sm">
-              VIDEO
-            </span>
-          )}
         </div>
 
         {/* Content */}
