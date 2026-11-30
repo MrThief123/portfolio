@@ -61,43 +61,6 @@ portfolio/
 
 ---
 
-## 💻 Getting Started
-
-### Prerequisites
-
-Make sure you have installed:
-
-* Node.js
-* npm
-* Git
-
-### Clone the repository
-
-```bash
-git clone https://github.com/<your-username>/<your-repository>.git
-cd <your-repository>
-```
-
-### Install dependencies
-
-```bash
-npm install
-```
-
-### Run the development server
-
-```bash
-npm run dev
-```
-
-Open the application at:
-
-```text
-http://localhost:3000
-```
-
----
-
 ## 🧩 Projects
 
 The portfolio showcases projects across several areas:
